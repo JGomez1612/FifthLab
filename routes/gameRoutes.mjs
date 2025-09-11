@@ -26,4 +26,40 @@ router
         }
     });
 
+router
+    .route("/:id")
+    .get((req, res, next) => {
+        const game = games.find((g) => g.id == req.params.id);
+
+        if (game) res.json(game)
+            else(next);
+    })
+    .patch((req, res, next) => {
+        const id = req.params.id;
+        const data = req.body;
+        const game = games.find((game, i) => {
+            if (game.id == id) {
+                for (const item in data) {
+                    games[i][item] = data[item];
+                }
+                return true;
+            }
+        })
+        if (game) {
+            res.json(game)
+        } else next();
+    })
+    .delete((req, res, next) => {
+        const id = req.params.id;
+        const game = games.find((game, i) => {
+            if(game.id == id){
+            games.splice(i, 1)
+            return true;
+            }
+        });
+        if (game) {
+            res.json(games);
+        } else next();
+    });
+
 export default router;
