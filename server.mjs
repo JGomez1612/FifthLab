@@ -1,7 +1,8 @@
 // Imports
 import express from 'express'
 import globalError from './middleware/globalErrorhandling.mjs'
-import router from './routes/userRoutes.mjs'
+import userRoutes from './routes/userRoutes.mjs'
+import gameRoutes from './routes/gameRoutes.mjs'
 
 // Setup
 const app = express();
@@ -12,7 +13,8 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true}));
 
 // Routes
-app.use('/', router);
+app.use('/users', userRoutes);
+app.use('/games', gameRoutes);
 
 //Global Error Handling Middleware
 app.use(globalError);
