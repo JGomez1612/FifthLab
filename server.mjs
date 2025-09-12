@@ -3,6 +3,7 @@ import express from 'express'
 import globalError from './middleware/globalErrorhandling.mjs'
 import userRoutes from './routes/userRoutes.mjs'
 import gameRoutes from './routes/gameRoutes.mjs'
+import reviewRoutes from './routes/reviewRoutes.mjs'
 import logreq from './middleware/logginMiddleware.mjs';
 
 // Setup
@@ -31,6 +32,7 @@ ${time.toLocaleTimeString()}: Received a ${req.method} request to ${req.url}.`
 // Routes
 app.use('/users', userRoutes);
 app.use('/games', gameRoutes);
+app.use('/reviews', reviewRoutes);
 
 //Global Error Handling Middleware
 app.use(globalError);

@@ -1,5 +1,5 @@
-import express from 'express'
-import { games } from '../data/games.mjs'
+import express from 'express';
+import { games } from '../data/games.mjs';
 
 const router = express.Router();
 

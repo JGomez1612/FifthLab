@@ -19,7 +19,7 @@ export const reviews = [
         id: 2,
         userId: 3,
         gameId: 4,
-        rating: 8,
+        rating: 7,
         comment: "APAPAPA APAPAPA MURIEEEEEEEEEEEEEEEEEEEEEEEEL!",
         date: "2024-08-10",
     },
