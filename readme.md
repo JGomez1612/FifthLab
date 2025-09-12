@@ -1,4 +1,41 @@
+Game Reviews API
 
+A simple Express.js RESTful API for managing users, games, and reviews.
+
+FEATURES
+
+Users
+
+- GET /users → list all users
+- POST /users → add a new user
+- GET /users/:id → get a single user (requires name, username, email)
+- PATCH /users/:id → update a user
+- DELETE /users/:id → delete a user
+
+Games
+
+- GET /games → list all games
+- POST /games → add a new game (requires title, genre, rating, releaseDate)
+- GET /games/:id → get a single game
+- PATCH /games/:id → update a game
+- DELETE /games/:id → delete a game
+
+Reviews
+
+- GET /reviews → list all reviews
+- OST /reviews → add a review (requires userId, gameId, rating, comment, date)
+- GET /reviews/:id → get a single review
+- PATCH /reviews/:id → update a review
+- DELETE /reviews/:id → delete a review
+
+MIDDLEWARE
+
+- express.json() & express.urlencoded() → handle JSON & form data
+- Custom request logger → logs method & URL
+- Timestamp logger → logs time and request body if present
+- Global error handler → catches errors and returns 500
+
+RUBRIC
 - Create and use at least two pieces of custom middleware.
 - Create and use error-handling middleware.
 - Use at least three different data categories (e.g., users, posts, or comments).

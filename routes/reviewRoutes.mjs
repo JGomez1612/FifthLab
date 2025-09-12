@@ -4,10 +4,16 @@ import { reviews } from '../data/reviews.mjs'
 const router = express.Router()
 
 router
+    // @route GET /reviews
+    // @desc Get all reviews
+    // @access Public
     .route("/")
     .get((req,res) => {
         res.json(reviews);
     })
+    // @route POST /reviews
+    // @desc Create review
+    // @access Public
     .post((req, res) => {
         const { userId, gameId, rating, comment, date} = req.body
         let id = reviews[reviews.length - 1].id + 1;
@@ -29,12 +35,18 @@ router
 
 router
     .route("/:id")
+    // @route GET /reviews/:id
+    // @desc Get reviews by ID
+    // @access Public
     .get((req, res, next) => {
         const review = reviews.find((r) => r.id == req.params.id);
 
         if (review) res.json(review)
             else(next);
     })
+    // @route PATCH /reviews/:id
+    // @desc Update reviews by ID
+    // @access Public
     .patch((req, res, next) => {
         const id = req.params.id;
         const data = req.body;
@@ -50,6 +62,9 @@ router
             res.json(review)
         } else next();
     })
+    // @route DELETE /reviews/:id
+    // @desc Delete reviews by ID
+    // @access Public
     .delete((req, res, next) => {
         const id = req.params.id;
         const review = reviews.find((review, i) => {

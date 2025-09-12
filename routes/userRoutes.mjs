@@ -5,11 +5,15 @@ const router = express.Router();
 
 router
     .route("/")
-    // Get/Read
+    // @route GET /users
+    // @desc Get all users
+    // @access Public
     .get((req, res) => {
         res.send(users)
     })
-    // Post/Create
+    // @route POST /users
+    // @desc Create new users
+    // @access Public
     .post((req, res) => {
         const { name, username, email } = req.body;
         if (name && username && email) {
@@ -32,12 +36,18 @@ router
 
 router
     .route("/:id")
+    // @route GET /users/:id
+    // @desc Get Users by ID
+    // @access Public
     .get((req, res, next) => {
         const user = users.find((user) => user.id == req.params.id);
 
         if (user) res.json(user);
+        else next();
     })
-    // Put/Update
+    // @route PATCH /users/:id
+    // @desc Update Users by ID
+    // @access Public
     .patch((req, res, next) => {
         const id = req.params.id;
         const data = req.body;
@@ -54,7 +64,9 @@ router
             res.json(users)
         } else next();
     })
-    // Delete/Remove
+    // @route DELETE /users/:id
+    // @desc Delete Users by ID
+    // @access Public
     .delete((req, res, next) => {
         const id = req.params.id;
         const user = users.find((user, i) => {
