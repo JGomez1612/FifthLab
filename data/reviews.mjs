@@ -1,6 +1,6 @@
 export const reviews = [
     {
-        id: 0,
+        id: 1,
         userId: 1,
         gameId: 0,
         rating: 9,
@@ -8,7 +8,7 @@ export const reviews = [
         date: "2023-06-15",
     },
     {
-        id: 1,
+        id: 2,
         userId: 1,
         gameId: 2,
         rating: 10,
@@ -16,7 +16,7 @@ export const reviews = [
         date: "2023-07-02",
     },
     {
-        id: 2,
+        id: 3,
         userId: 3,
         gameId: 4,
         rating: 7,
@@ -24,7 +24,7 @@ export const reviews = [
         date: "2024-08-10",
     },
     {
-        id: 3,
+        id: 4,
         userId: 0,
         gameId: 1,
         rating: 8,
@@ -32,7 +32,7 @@ export const reviews = [
         date: "2025-05-19",
     },
     {
-        id: 2,
+        id: 5,
         userId: 1,
         gameId: 3,
         rating: 10,

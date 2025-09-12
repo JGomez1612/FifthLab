@@ -27,4 +27,40 @@ router
         }
     });
 
+router
+    .route("/:id")
+    .get((req, res, next) => {
+        const review = reviews.find((r) => r.id == req.params.id);
+
+        if (review) res.json(review)
+            else(next);
+    })
+    .patch((req, res, next) => {
+        const id = req.params.id;
+        const data = req.body;
+        const review = reviews.find((review, i) => {
+            if (review.id == id) {
+                for (const item in data) {
+                    reviews[i][item] = data[item];
+                }
+                return true;
+            }
+        })
+        if (review) {
+            res.json(review)
+        } else next();
+    })
+    .delete((req, res, next) => {
+        const id = req.params.id;
+        const review = reviews.find((review, i) => {
+            if(review.id == id) {
+                reviews.splice(i, 1)
+                return true;
+            }
+        });
+        if (review) {
+            res.json(reviews)
+        } else next();
+    });
+
 export default router;
