@@ -1,0 +1,42 @@
+export const reviews = [
+    {
+        id: 0,
+        userId: 1,
+        gameId: 0,
+        rating: 9,
+        comment: "One of my favorites growing up! F.L.U.D.D is still one of my favorite additions to a Mario game.",
+        date: "2023-06-15",
+    },
+    {
+        id: 1,
+        userId: 1,
+        gameId: 2,
+        rating: 10,
+        comment: "I'm a duck I don't review games I just QUACK!!",
+        date: "2023-07-02",
+    },
+    {
+        id: 2,
+        userId: 3,
+        gameId: 4,
+        rating: 8,
+        comment: "APAPAPA APAPAPA MURIEEEEEEEEEEEEEEEEEEEEEEEEL!",
+        date: "2024-08-10",
+    },
+    {
+        id: 3,
+        userId: 0,
+        gameId: 1,
+        rating: 8,
+        comment: "Loved playing this with my siblings! Was always fun fighting for our race cars! Excited for the sequel!",
+        date: "2025-05-19",
+    },
+    {
+        id: 2,
+        userId: 1,
+        gameId: 3,
+        rating: 10,
+        comment: "Dodge, DUCK, Destroy! A quacktacular game if I do quack so myself. My flock didnt have a pheasant time playing against me. Wait thats not a duck reference... ",
+        date: "2024-06-16",
+    },
+]
